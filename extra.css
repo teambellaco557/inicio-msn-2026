@@ -1,0 +1,109 @@
+.pin-input {
+  --pin-size: 56px;
+  --pin-gap: 10px;
+  --pin-radius: 8px;
+  --pin-border: #8a8886;
+  --pin-border-filled: #605e5c;
+  --pin-border-focus: #0078d4;
+  --pin-ring: rgba(0, 120, 212, .25);
+  --pin-error: #d13438;
+
+  display: flex;
+  gap: var(--pin-gap);
+  justify-content: center;
+}
+
+.pin-digit {
+  width: var(--pin-size);
+  height: var(--pin-size);
+  padding: 0;
+  text-align: center;
+  font-size: 24px;
+  font-weight: 600;
+  color: #1b1b1b;
+  background: #fff;
+  border: 1.5px solid var(--pin-border);
+  border-radius: var(--pin-radius);
+  caret-color: var(--pin-border-focus);
+  transition: border-color .2s, box-shadow .2s, transform .08s ease;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.pin-digit.filled {
+  border-color: var(--pin-border-filled);
+}
+
+.pin-digit:focus {
+  outline: none;
+  border-color: var(--pin-border-focus);
+  box-shadow: 0 0 0 3px var(--pin-ring);
+}
+
+.pin-digit.pop {
+  transform: scale(1.06);
+}
+
+.pin-input.error .pin-digit {
+  border-color: var(--pin-error);
+}
+
+.pin-input.error .pin-digit:focus {
+  box-shadow: 0 0 0 3px rgba(209, 52, 56, .2);
+}
+
+.pin-digit.masked {
+  -webkit-text-security: disc;
+  text-security: disc;
+}
+
+@media (max-width: 480px) {
+  .pin-input {
+    --pin-size: 48px;
+    --pin-gap: 8px;
+    /* justify-content: space-between;  */
+  }
+
+  .main-card {
+    padding: 24px;
+  }
+}
+
+@media (max-width: 360px) {
+  .pin-input {
+    --pin-size: 42px;
+  }
+}
+
+.pin-feedback {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 10px 0 0;
+  padding: 7px 12px;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+  background: #f3f2f1;
+  color: #323130;
+}
+
+.pin-feedback.hint {
+  background: #eff6fc;
+  color: #0b5cab;
+}
+
+.pin-feedback.ok {
+  background: #dff6e5;
+  color: #0b7a3b;
+}
+
+.pin-feedback.err {
+  background: #fde7e9;
+  color: #d13438;
+}
+
+.pin-feedback-icon {
+  flex-shrink: 0;
+}
